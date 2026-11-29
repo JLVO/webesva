@@ -863,6 +863,12 @@ const whatsappLink = `https://wa.me/51935173103?text=${encodeURIComponent(whatsa
             Ocurrió un error al enviar tu mensaje. Por favor, inténtalo de nuevo.
           </div>
           
+          <p class="text-sm text-gray-500">
+            Al enviar este formulario aceptas nuestra
+            <a href="/politica-de-privacidad/" class="text-blue-600 hover:underline">Política de Privacidad</a>.
+            Tus datos solo se usan para responder tu consulta.
+          </p>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <button type="submit" id="submit-btn"
               class="flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-6 py-4 rounded-xl text-lg font-semibold shadow-lg transition-all duration-300 transform hover:scale-[1.02]">
@@ -872,7 +878,7 @@ const whatsappLink = `https://wa.me/51935173103?text=${encodeURIComponent(whatsa
               <span>Enviar mensaje</span>
               <span id="loading-spinner" class="hidden w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
             </button>
-            
+
             <a href="https://wa.me/51935173103?text=Hola%20ESVA%2C%20necesito%20más%20información%20sobre%20sus%20servicios"
               target="_blank"
               class="flex items-center justify-center gap-2 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-6 py-4 rounded-xl text-lg font-semibold shadow-lg transition-all duration-300 transform hover:scale-[1.02]">
