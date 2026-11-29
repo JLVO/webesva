@@ -52,30 +52,34 @@ const whatsappLink = `https://wa.me/51935173103?text=${encodeURIComponent(whatsa
                     Soluciones tecnológicas integrales para hogares y empresas. Ofrecemos servicios de calidad con atención personalizada.
                 </p>
                 
-                <!-- Pestañas de categorías -->
-                <div class="flex justify-center mt-10 mb-12 space-x-8 md:space-x-16">
-                    <div class="category-tab active" data-category="tech">
-                        <div class="flex flex-col items-center">
-                            <div class="tech-icon w-16 h-16 rounded-full flex items-center justify-center mb-3">
-                                <i class="fas fa-laptop-code text-white text-2xl"></i>
-                            </div>
-                            <h3 class="text-lg font-semibold">Soporte Técnico</h3>
+                <!-- Accesos directos a cada categoría -->
+                <div class="grid sm:grid-cols-2 gap-6 mt-10 mb-4 text-left">
+                    <a href="#tech-content" class="flex items-center gap-5 p-6 md:p-7 rounded-2xl bg-blue-50 border-2 border-blue-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                        <div class="tech-icon w-14 h-14 rounded-full flex items-center justify-center shrink-0">
+                            <i class="fas fa-laptop-code text-white text-xl"></i>
                         </div>
-                    </div>
-                    
-                    <div class="category-tab" data-category="security">
-                        <div class="flex flex-col items-center">
-                            <div class="security-icon w-16 h-16 rounded-full flex items-center justify-center mb-3">
-                                <i class="fas fa-shield-alt text-white text-2xl"></i>
-                            </div>
-                            <h3 class="text-lg font-semibold">Seguridad Electrónica</h3>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-blue-900">Soporte Técnico</h3>
+                            <p class="text-sm text-gray-600 mt-1">Mantenimiento, redes y asistencia para tus equipos</p>
                         </div>
-                    </div>
+                        <i class="fas fa-arrow-right text-blue-900 text-lg shrink-0"></i>
+                    </a>
+
+                    <a href="#security-content" class="flex items-center gap-5 p-6 md:p-7 rounded-2xl bg-green-50 border-2 border-green-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                        <div class="security-icon w-14 h-14 rounded-full flex items-center justify-center shrink-0">
+                            <i class="fas fa-shield-alt text-white text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-green-900">Seguridad Electrónica</h3>
+                            <p class="text-sm text-gray-600 mt-1">Cámaras y control de acceso para tu hogar o negocio</p>
+                        </div>
+                        <i class="fas fa-arrow-right text-green-900 text-lg shrink-0"></i>
+                    </a>
                 </div>
             </div>
-            
+
             <!-- Contenido de Soporte Técnico -->
-            <div id="tech-content" class="category-content">
+            <div id="tech-content" class="category-content scroll-mt-24 bg-blue-50 rounded-[28px] p-6 sm:p-10 md:p-14">
                 <div class="text-center mb-12">
                     <h3 class="text-2xl md:text-3xl font-bold text-blue-700 mb-4">Soporte Técnico Informático</h3>
                     <p class="text-gray-600 max-w-2xl mx-auto">
@@ -318,17 +322,18 @@ const whatsappLink = `https://wa.me/51935173103?text=${encodeURIComponent(whatsa
             </div>
             
             <!-- Contenido de Seguridad Electrónica (oculto inicialmente) -->
-            <div id="security-content" class="category-content hidden">
+            <div id="security-content" class="category-content scroll-mt-24 bg-green-50 rounded-[28px] p-6 sm:p-10 md:p-14 mt-10">
                 <div class="text-center mb-12">
                     <h3 class="text-2xl md:text-3xl font-bold text-green-600 mb-4">Seguridad Electrónica</h3>
                     <p class="text-gray-600 max-w-2xl mx-auto">
                         Protege tu hogar o negocio con nuestros sistemas de seguridad de última generación.
                     </p>
                 </div>
-                
+
                 <div class="grid gap-8 md:grid-cols-2">
                     <!-- Tarjeta 1 -->
                     <div class="service-card bg-white border border-gray-200 animate-fade-in">
+                      <a href="/servicios/camaras-de-seguridad/">
                         <div class="p-6">
                             <div class="security-icon w-14 h-14 rounded-full flex items-center justify-center mb-4">
                                 <i class="fas fa-video text-white text-xl"></i>
@@ -360,10 +365,12 @@ const whatsappLink = `https://wa.me/51935173103?text=${encodeURIComponent(whatsa
                                 </li>
                             </ul>
                         </div>
+                      </a>
                     </div>
-                    
+
                     <!-- Tarjeta 2 -->
                     <div class="service-card bg-white border border-gray-200 animate-fade-in">
+                      <a href="/servicios/lectores-biometricos/">
                         <div class="p-6">
                             <div class="security-icon w-14 h-14 rounded-full flex items-center justify-center mb-4">
                                 <i class="fas fa-fingerprint text-white text-xl"></i>
@@ -395,6 +402,7 @@ const whatsappLink = `https://wa.me/51935173103?text=${encodeURIComponent(whatsa
                                 </li>
                             </ul>
                         </div>
+                      </a>
                     </div>
                 </div>
             </div>
@@ -966,27 +974,6 @@ const whatsappLink = `https://wa.me/51935173103?text=${encodeURIComponent(whatsa
  
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Funcionalidad de pestañas
-            const tabs = document.querySelectorAll('.category-tab');
-            const contents = document.querySelectorAll('.category-content');
-            
-            tabs.forEach(tab => {
-                tab.addEventListener('click', function(this: HTMLElement) {
-                    const category = this.getAttribute('data-category');
-                    
-                    // Actualizar pestañas activas
-                    tabs.forEach(t => t.classList.remove('active'));
-                    this.classList.add('active');
-                    
-                    // Actualizar contenido visible
-                    contents.forEach(content => content.classList.add('hidden'));
-                    const contentElement = document.getElementById(`${category}-content`);
-                    if (contentElement) {
-                        contentElement.classList.remove('hidden');
-                    }
-                });
-            });
-            
             // Animación para las tarjetas
             const cards = document.querySelectorAll<HTMLElement>('.animate-fade-in');
             cards.forEach((card, index) => {
