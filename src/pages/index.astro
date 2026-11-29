@@ -53,10 +53,7 @@ const faqSchema = {
   <link slot="head" rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript slot="head"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
-  <link slot="head" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-    
-    <Hero flushTop={true} sectionPadding="py-6 md:py-10"
+  <Hero flushTop={true} sectionPadding="py-6 md:py-10"
     title="ESVA Seguridad y Soporte Técnico de Confianza" 
     subtitle="Protegemos tu entorno con tecnología avanzada, monitoreo inteligente y asistencia confiable." 
     imageUrl="/TecnicoEsvaNuevo3.svg" 
@@ -74,30 +71,30 @@ const faqSchema = {
                     Soluciones tecnológicas integrales para hogares y empresas. Ofrecemos servicios de calidad con atención personalizada.
                 </p>
                 
-                <!-- Pestañas de categorías -->
+                <!-- Accesos directos a cada categoría -->
                 <div class="flex justify-center mt-10 mb-12 space-x-8 md:space-x-16">
-                    <div class="category-tab active" data-category="tech">
+                    <a href="#tech-content" class="category-tab active">
                         <div class="flex flex-col items-center">
                             <div class="tech-icon w-16 h-16 rounded-full flex items-center justify-center mb-3">
                                 <i class="fas fa-laptop-code text-white text-2xl"></i>
                             </div>
                             <h3 class="text-lg font-semibold">Soporte Técnico</h3>
                         </div>
-                    </div>
-                    
-                    <div class="category-tab" data-category="security">
+                    </a>
+
+                    <a href="#security-content" class="category-tab">
                         <div class="flex flex-col items-center">
                             <div class="security-icon w-16 h-16 rounded-full flex items-center justify-center mb-3">
                                 <i class="fas fa-shield-alt text-white text-2xl"></i>
                             </div>
                             <h3 class="text-lg font-semibold">Seguridad Electrónica</h3>
                         </div>
-                    </div>
+                    </a>
                 </div>
             </div>
-            
+
             <!-- Contenido de Soporte Técnico -->
-            <div id="tech-content" class="category-content">
+            <div id="tech-content" class="category-content scroll-mt-24">
                 <div class="text-center mb-12">
                     <h3 class="text-2xl md:text-3xl font-bold text-blue-700 mb-4">Soporte Técnico Informático</h3>
                     <p class="text-gray-600 max-w-2xl mx-auto">
@@ -306,18 +303,19 @@ const faqSchema = {
                 </div>
             </div>
             
-            <!-- Contenido de Seguridad Electrónica (oculto inicialmente) -->
-            <div id="security-content" class="category-content hidden">
+            <!-- Contenido de Seguridad Electrónica -->
+            <div id="security-content" class="category-content scroll-mt-24">
                 <div class="text-center mb-12">
                     <h3 class="text-2xl md:text-3xl font-bold text-green-600 mb-4">Seguridad Electrónica</h3>
                     <p class="text-gray-600 max-w-2xl mx-auto">
                         Protege tu hogar o negocio con nuestros sistemas de seguridad de última generación.
                     </p>
                 </div>
-                
+
                 <div class="grid gap-8 md:grid-cols-2">
                     <!-- Tarjeta 1 -->
                     <div class="service-card bg-white border border-gray-200 animate-fade-in">
+                      <a href="/servicios/camaras-de-seguridad/">
                         <div class="p-6">
                             <div class="security-icon w-14 h-14 rounded-full flex items-center justify-center mb-4">
                                 <i class="fas fa-video text-white text-xl"></i>
@@ -349,10 +347,12 @@ const faqSchema = {
                                 </li>
                             </ul>
                         </div>
+                      </a>
                     </div>
-                    
+
                     <!-- Tarjeta 2 -->
                     <div class="service-card bg-white border border-gray-200 animate-fade-in">
+                      <a href="/servicios/lectores-biometricos/">
                         <div class="p-6">
                             <div class="security-icon w-14 h-14 rounded-full flex items-center justify-center mb-4">
                                 <i class="fas fa-fingerprint text-white text-xl"></i>
@@ -384,6 +384,7 @@ const faqSchema = {
                                 </li>
                             </ul>
                         </div>
+                      </a>
                     </div>
                 </div>
             </div>
@@ -675,6 +676,24 @@ const faqSchema = {
         </div>
         <div class="brand-logo flex items-center justify-center p-4 bg-gray-50 rounded-xl hover:shadow-md transition">
           <img src="/LogoUbiquiti.svg" alt="Ubiquiti" class="h-8 opacity-80 hover:opacity-100 transition" width="96" height="32" loading="lazy">
+        </div>
+        <div class="brand-logo flex items-center justify-center p-4 bg-gray-50 rounded-xl hover:shadow-md transition">
+          <img src="/LogoDahua.png" alt="Dahua" class="h-10 grayscale opacity-80 hover:opacity-100 transition" width="134" height="40" loading="lazy">
+        </div>
+        <div class="brand-logo flex items-center justify-center p-4 bg-gray-50 rounded-xl hover:shadow-md transition">
+          <img src="/LogoEzviz.svg" alt="EZVIZ" class="h-10 grayscale opacity-80 hover:opacity-100 transition" width="160" height="40" loading="lazy">
+        </div>
+        <div class="brand-logo flex items-center justify-center p-4 bg-gray-50 rounded-xl hover:shadow-md transition">
+          <img src="/LogoCisco.svg" alt="Cisco" class="h-10 grayscale opacity-80 hover:opacity-100 transition" width="40" height="40" loading="lazy">
+        </div>
+        <div class="brand-logo flex items-center justify-center p-4 bg-gray-50 rounded-xl hover:shadow-md transition">
+          <img src="/LogoTPLink.svg" alt="TP-Link" class="h-10 grayscale opacity-80 hover:opacity-100 transition" width="105" height="40" loading="lazy">
+        </div>
+        <div class="brand-logo flex items-center justify-center p-4 bg-gray-50 rounded-xl hover:shadow-md transition">
+          <img src="/LogoHuaweiEkit.png" alt="Huawei eKit" class="h-10 grayscale opacity-80 hover:opacity-100 transition" width="193" height="40" loading="lazy">
+        </div>
+        <div class="brand-logo flex items-center justify-center p-4 bg-gray-50 rounded-xl hover:shadow-md transition">
+          <img src="/LogoForza.svg" alt="Forza Power Technologies" class="h-10 grayscale opacity-80 hover:opacity-100 transition" width="198" height="40" loading="lazy">
         </div>
       </div>
     </div>
@@ -1193,6 +1212,12 @@ window.calcularPlan = function () {
             Ocurrió un error al enviar tu mensaje. Por favor, inténtalo de nuevo.
           </div>
           
+          <p class="text-sm text-gray-500">
+            Al enviar este formulario aceptas nuestra
+            <a href="/politica-de-privacidad/" class="text-blue-600 hover:underline">Política de Privacidad</a>.
+            Tus datos solo se usan para responder tu consulta.
+          </p>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <button type="submit" id="submit-btn"
               class="flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-6 py-4 rounded-xl text-lg font-semibold shadow-lg transition-all duration-300 transform hover:scale-[1.02]">
@@ -1324,27 +1349,6 @@ window.calcularPlan = function () {
  
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Funcionalidad de pestañas
-            const tabs = document.querySelectorAll('.category-tab');
-            const contents = document.querySelectorAll('.category-content');
-            
-            tabs.forEach(tab => {
-                tab.addEventListener('click', function(this: HTMLElement) {
-                    const category = this.getAttribute('data-category');
-                    
-                    // Actualizar pestañas activas
-                    tabs.forEach(t => t.classList.remove('active'));
-                    this.classList.add('active');
-                    
-                    // Actualizar contenido visible
-                    contents.forEach(content => content.classList.add('hidden'));
-                    const contentToShow = document.getElementById(`${category}-content`);
-                    if (contentToShow) {
-                        contentToShow.classList.remove('hidden');
-                    }
-                });
-            });
-            
             // Animación para las tarjetas
             const cards = document.querySelectorAll<HTMLElement>('.animate-fade-in');
             cards.forEach((card, index) => {

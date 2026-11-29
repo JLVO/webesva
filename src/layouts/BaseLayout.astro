@@ -3,6 +3,11 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import '../styles/global.css';
+import '@fontsource/poppins/300.css';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
 
 export interface Props {
   pageTitle: string;
@@ -128,8 +133,6 @@ const schema = {
     <meta name="google-adsense-account" content="ca-pub-6742068980795422">
 
     <!-- Preconnect to external assets to speed up DNS/TLS negotiation -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
     <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
