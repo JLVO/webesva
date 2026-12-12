@@ -20,6 +20,21 @@
       "source": "/blog/(.*)/contactanos/",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/blog/contrato-soporte-tecnico-integral-piura/",
+      "destination": "/blog/contrato-soporte-tecnico-oficinas-piura/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/infraestructura-redes-cableado-cat6a-piura/",
+      "destination": "/blog/infraestructura-red-cat6a-piura-esva/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/internet-satelital-starlink-en-piura/",
+      "destination": "/blog/conectividad-satelital-starlink-piura-esva/",
+      "permanent": true
     }
   ]
 }

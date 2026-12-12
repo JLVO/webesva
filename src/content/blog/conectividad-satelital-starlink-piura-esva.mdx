@@ -31,17 +31,20 @@ Starlink resuelve la latencia reduciéndola a un rango de **25 a 50 ms**, entreg
 
 ## Arquitectura de Integración Profesional para Empresas
 
-Para que la conectividad satelital responda a las exigencias de un entorno corporativo, el equipo de ingeniería de **ESVA** aplica un protocolo de integración estructurado en tres niveles básicos:
+Para que la conectividad satelital responda a las exigencias de un entorno corporativo, el equipo de ingeniería de **ESVA** aplica un protocolo de integración estructurado en cuatro niveles básicos:
 
 ![Arquitectura de Integración Profesional para Empresas](/imagenes/blog/Arquitectura_integracion_profesiona_empresas_esva.webp "Arquitectura de Integración Profesional para Empresas")
 
-### 1. Implementación del Modo Bypass y Enrutamiento Avanzado
+### 1. Kit Empresarial, no Residencial
+Para operaciones de alta demanda se usan antenas de alto rendimiento (*High Performance*), con mayor capacidad de orientación, resistencia al calor extremo de nuestra región (hasta 50°C sin degradar el rendimiento) y priorización de ancho de banda en la red satelital, algo que el kit residencial básico no ofrece.
+
+### 2. Implementación del Modo Bypass y Enrutamiento Avanzado
 El router que incluye el kit básico de Starlink no está diseñado para gestionar políticas empresariales. Es indispensable activar el **Modo Bypass** para trasladar la IP pública directamente a un router/firewall corporativo (como soluciones Ubiquiti UniFi o MikroTik). Esto permite aplicar balanceo de carga, calidad de servicio (QoS) y seguridad perimetral.
 
-### 2. Segmentación de Redes mediante VLANs
+### 3. Segmentación de Redes mediante VLANs
 En una planta agroindustrial, no puedes permitir que el streaming de video de los operarios en su hora de descanso compita con el tráfico del software de exportación o facturación. Mediante la creación de redes virtuales (VLANs), separamos el tráfico crítico del corporativo y limitamos el ancho de banda del Wi-Fi de cortesía, asegurando que el ERP nunca se congele.
 
-### 3. Configuración de Failover Automático (Respaldo)
+### 4. Configuración de Failover Automático (Respaldo)
 Para operaciones críticas, Starlink se convierte en el aliado perfecto de contingencia. Si tu empresa cuenta con un enlace de fibra óptica principal en oficinas, configuramos un sistema de **Failover Automatizado**. Si la línea principal sufre un corte, el router conmuta el tráfico hacia Starlink en milisegundos, logrando que el personal ni siquiera note la interrupción.
 
 ---
