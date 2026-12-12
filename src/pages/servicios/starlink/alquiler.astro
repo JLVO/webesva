@@ -1,0 +1,270 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/Hero.astro";
+import ServiceSchema from "../../../components/ServiceSchema.astro";
+import BreadcrumbSchema from "../../../components/BreadcrumbSchema.astro";
+import LlamadaAction from "../../../components/LlamadaAction.astro";
+import PreguntasFrecuentes from "../../../components/PreguntasFrecuentes.astro";
+import {
+  Wifi,
+  ShieldCheck,
+  Wrench,
+  Headset,
+  CheckCircle2,
+  XCircle,
+  Building2,
+  FileText,
+  RefreshCw,
+  Ban,
+} from "lucide-react";
+
+const whatsappText = "Hola ESVA, quiero una cotización de alquiler mensual de Starlink (servicio administrado) para mi oficina o negocio.";
+const whatsappLink = `https://wa.me/51935173103?text=${encodeURIComponent(whatsappText)}`;
+
+const preguntasAlquiler = [
+  {
+    titulo: "¿Cuánto cuesta el alquiler mensual de Starlink?",
+    respuesta:
+      "Depende de la bolsa de datos que necesite tu oficina o negocio (50 GB, 500 GB o 1 TB), que a su vez depende de cuántas personas se conectan y para qué usan internet. Por eso no publicamos un precio fijo: te hacemos una evaluación rápida y te enviamos una cotización personalizada con el monto exacto.",
+  },
+  {
+    titulo: "¿De verdad no hay ningún pago inicial?",
+    respuesta:
+      "Correcto. En la modalidad de alquiler no pagas el equipo ni la instalación por adelantado. Solo pagas la primera mensualidad al firmar el contrato, antes de instalar.",
+  },
+  {
+    titulo: "¿Qué pasa si el equipo se malogra?",
+    respuesta:
+      "Si la falla es de fábrica o por desgaste de uso normal, ESVA lo repara o repone sin costo adicional. No cubre robo, pérdida, vandalismo ni daños por mal uso o variaciones de voltaje; en esos casos se cotiza la reposición.",
+  },
+  {
+    titulo: "¿El equipo pasa a ser mío en algún momento?",
+    respuesta:
+      "No. En la modalidad de alquiler el equipo es siempre propiedad de ESVA, sin importar cuánto tiempo dure el contrato. Las mensualidades pagan el uso del equipo y del servicio, no un precio de compra. Si buscas ser dueño del equipo, puedes optar por la compra e instalación en lugar del alquiler.",
+  },
+  {
+    titulo: "¿Cuál es el plazo mínimo del contrato?",
+    respuesta:
+      "12 meses desde la fecha de instalación. Después, se renueva automáticamente mes a mes salvo aviso escrito con 30 días de anticipación. Si necesitas terminar antes de los 12 meses, la penalidad es el 50% de las mensualidades que falten para completar el año, no el total.",
+  },
+  {
+    titulo: "¿Qué pasa si se me acaba la bolsa de datos del mes?",
+    respuesta:
+      "La conexión no se corta: sigue funcionando a velocidad reducida hasta el siguiente ciclo. Si prefieres mantener la velocidad, te avisamos antes de llegar al límite y, solo con tu aprobación, agregamos bloques adicionales de datos que se facturan en la siguiente mensualidad.",
+  },
+  {
+    titulo: "¿El soporte técnico cubre toda mi red, no solo el Starlink?",
+    respuesta:
+      "El soporte incluido cubre el equipo Starlink, su soporte físico y el router entregado. No cubre computadoras, impresoras, cableado ni otros equipos de red de tu oficina; eso se puede cotizar aparte si lo necesitas.",
+  },
+];
+---
+
+<BaseLayout
+  pageTitle="Alquiler Mensual de Starlink en Piura | Sin Inversión Inicial | ESVA"
+  metaDescription="Alquila Starlink para tu oficina o negocio en Piura: equipo, instalación, plan de datos y soporte técnico incluidos en una sola mensualidad, sin pago inicial. Cotización personalizada por WhatsApp."
+  canonicalUrl={Astro.url.href}
+  ogType="website"
+  ogImage="/StarlinkESVA-TecnicoInstalacion.jpg"
+  mainPadding={false}
+>
+  <ServiceSchema
+    name="Alquiler Mensual de Starlink (Servicio Administrado)"
+    description="Alquiler mensual de equipo Starlink con instalación, plan de datos y soporte técnico incluidos, sin inversión inicial, para oficinas y negocios en Piura."
+    url="https://esva.pe/servicios/starlink/alquiler/"
+    image="https://esva.pe/StarlinkESVA-TecnicoInstalacion.jpg"
+  />
+  <BreadcrumbSchema
+    items={[
+      { name: "Inicio", url: "https://esva.pe/" },
+      { name: "Servicios", url: "https://esva.pe/servicios/" },
+      { name: "Starlink", url: "https://esva.pe/servicios/starlink/" },
+      { name: "Alquiler mensual", url: "https://esva.pe/servicios/starlink/alquiler/" },
+    ]}
+  />
+
+  <Hero
+    title="Alquiler de Starlink para tu Oficina o Negocio: Todo Incluido, Sin Inversión Inicial"
+    subtitle="ESVA te entrega el equipo, lo instala, contrata y paga tu plan de datos, y te da soporte técnico — todo en una sola mensualidad. Tú solo administras tu negocio."
+    imageUrl="/StarlinkESVA-TecnicoInstalacion.jpg"
+    imageAlt="Técnico de ESVA instalando una antena Starlink en la oficina de un cliente en Piura"
+    buttonText="Cotiza tu alquiler"
+    buttonLink="Escríbenos por WhatsApp"
+    linkwhatsapp={whatsappLink}
+    imageMaxWidth="max-w-lg"
+    sectionPadding="pt-6 pb-12 md:pt-10 md:pb-24"
+  />
+
+  <!-- Intro -->
+  <section class="bg-white py-16">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+        Starlink como servicio administrado
+      </h2>
+      <p class="text-lg text-gray-600 leading-relaxed">
+        Si tu oficina o negocio necesita internet satelital pero no quieres hacer una inversión inicial ni encargarte de la parte técnica,
+        el alquiler mensual es la opción pensada para ti. ESVA es dueño del equipo y asume la instalación, el plan de datos y el soporte;
+        tú pagas una sola mensualidad fija y te olvidas del resto.
+      </p>
+    </div>
+  </section>
+
+  <!-- Qué incluye la mensualidad -->
+  <section class="bg-slate-50 py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">¿Qué incluye tu mensualidad?</h2>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">Un solo pago fijo, sin sorpresas ni cotizaciones adicionales por cada atención.</p>
+      </div>
+
+      <div class="grid gap-8 sm:grid-cols-2 md:grid-cols-3">
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-left hover:shadow-xl transition">
+          <Building2 className="w-12 h-12 text-blue-900 mb-4" aria-label="Alquiler del equipo" />
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Equipo Starlink en alquiler</h3>
+          <p class="text-gray-600">Antena, router, fuente de alimentación y soporte de techo. El equipo es de ESVA; tú solo lo usas.</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-left hover:shadow-xl transition">
+          <Wrench className="w-12 h-12 text-blue-900 mb-4" aria-label="Instalación incluida" />
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Instalación sin costo adicional</h3>
+          <p class="text-gray-600">Montaje en techo, sellado de perforaciones, canalización del cable y configuración de tu red WiFi.</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-left hover:shadow-xl transition">
+          <Wifi className="w-12 h-12 text-blue-900 mb-4" aria-label="Plan de datos administrado" />
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Plan de datos administrado</h3>
+          <p class="text-gray-600">ESVA contrata y paga el plan Starlink que corresponda a tu consumo (Prioridad Local, para empresas).</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-left hover:shadow-xl transition">
+          <Headset className="w-12 h-12 text-blue-900 mb-4" aria-label="Soporte técnico" />
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Soporte técnico incluido</h3>
+          <p class="text-gray-600">Atención remota y visitas en sitio ante fallas del equipo o la conexión, sin costo adicional.</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-left hover:shadow-xl transition">
+          <ShieldCheck className="w-12 h-12 text-blue-900 mb-4" aria-label="Monitoreo y reposición" />
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Monitoreo y reposición</h3>
+          <p class="text-gray-600">Revisamos el estado de tu antena y conexión. Si el equipo falla por desgaste normal, lo reponemos sin costo.</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-left hover:shadow-xl transition">
+          <FileText className="w-12 h-12 text-blue-900 mb-4" aria-label="Cotización personalizada" />
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Cotización según tu consumo</h3>
+          <p class="text-gray-600">El monto final depende de cuántos usuarios y qué tipo de uso tiene tu oficina. Te cotizamos sin costo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alquiler vs Compra -->
+  <section class="bg-white py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">¿Alquiler o compra? Te ayudamos a decidir</h2>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">Ambas opciones incluyen instalación profesional. La diferencia está en cómo prefieres pagar y quién se encarga de la parte técnica.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-slate-50 rounded-2xl shadow-lg p-8 border border-gray-200">
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Compra e instalación</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3"><CheckCircle2 className="w-5 h-5 text-blue-600 mt-1 flex-shrink-0" /><span class="text-gray-700">Pagas el equipo una sola vez; al cancelarlo, es tuyo</span></li>
+            <li class="flex items-start gap-3"><CheckCircle2 className="w-5 h-5 text-blue-600 mt-1 flex-shrink-0" /><span class="text-gray-700">Tú contratas y pagas el plan de datos directo con Starlink</span></li>
+            <li class="flex items-start gap-3"><CheckCircle2 className="w-5 h-5 text-blue-600 mt-1 flex-shrink-0" /><span class="text-gray-700">Garantía de instalación de 6 meses; después, el soporte se cotiza por atención</span></li>
+          </ul>
+          <p class="mt-6 text-sm text-gray-500">Conviene si prefieres invertir una vez y administrar tu propio servicio.</p>
+          <a href="/servicios/starlink/" class="inline-block mt-4 text-blue-700 font-semibold hover:underline">Ver detalles de compra e instalación &rarr;</a>
+        </div>
+
+        <div class="bg-blue-50 rounded-2xl shadow-lg p-8 border-2 border-blue-500 relative">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-xs font-bold px-4 py-1 rounded-full uppercase">Sin inversión inicial</span>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4 mt-2">Alquiler mensual</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3"><CheckCircle2 className="w-5 h-5 text-blue-600 mt-1 flex-shrink-0" /><span class="text-gray-700">Sin pago inicial; solo la primera mensualidad</span></li>
+            <li class="flex items-start gap-3"><CheckCircle2 className="w-5 h-5 text-blue-600 mt-1 flex-shrink-0" /><span class="text-gray-700">ESVA contrata, paga y administra tu plan de datos</span></li>
+            <li class="flex items-start gap-3"><CheckCircle2 className="w-5 h-5 text-blue-600 mt-1 flex-shrink-0" /><span class="text-gray-700">Soporte técnico y reposición de equipo incluidos mientras dure el contrato</span></li>
+          </ul>
+          <p class="mt-6 text-sm text-gray-700">Conviene si prefieres un pago fijo mensual, sin ocuparte de la parte técnica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Condiciones claras -->
+  <section class="bg-gradient-to-br from-blue-900 to-blue-700 py-16 text-white">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Condiciones claras, sin letra chica</h2>
+        <p class="text-blue-100 text-lg max-w-3xl mx-auto">Así de simple funciona el contrato de alquiler, antes de que firmes nada.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div class="bg-white/10 rounded-xl p-6 flex items-start gap-4">
+          <RefreshCw className="w-8 h-8 text-yellow-400 flex-shrink-0 mt-1" />
+          <div>
+            <h3 class="font-semibold mb-1">Plazo mínimo de 12 meses</h3>
+            <p class="text-blue-100 text-sm">Después se renueva mes a mes automáticamente, salvo aviso con 30 días de anticipación.</p>
+          </div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-6 flex items-start gap-4">
+          <Ban className="w-8 h-8 text-yellow-400 flex-shrink-0 mt-1" />
+          <div>
+            <h3 class="font-semibold mb-1">El equipo siempre es de ESVA</h3>
+            <p class="text-blue-100 text-sm">El alquiler no da opción de compra. Las mensualidades pagan el uso y el servicio, no el equipo.</p>
+          </div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-6 flex items-start gap-4">
+          <XCircle className="w-8 h-8 text-yellow-400 flex-shrink-0 mt-1" />
+          <div>
+            <h3 class="font-semibold mb-1">Lo que no cubre la reposición</h3>
+            <p class="text-blue-100 text-sm">Robo, pérdida, vandalismo o daños por mal uso o variaciones de voltaje se cotizan aparte.</p>
+          </div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-6 flex items-start gap-4">
+          <FileText className="w-8 h-8 text-yellow-400 flex-shrink-0 mt-1" />
+          <div>
+            <h3 class="font-semibold mb-1">Salida anticipada sin letra chica</h3>
+            <p class="text-blue-100 text-sm">Si terminas antes de los 12 meses, la penalidad es el 50% de las mensualidades que falten, calculada de forma transparente.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section class="bg-white py-16">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">¿Cómo funciona el proceso?</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="bg-slate-50 p-6 rounded-2xl text-center">
+          <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-4">1</div>
+          <h3 class="font-semibold text-gray-800 mb-2">Evaluamos tu caso</h3>
+          <p class="text-sm text-gray-600">Cuántos usuarios, qué uso le das a internet, y visita técnica para verificar la vista al cielo.</p>
+        </div>
+        <div class="bg-slate-50 p-6 rounded-2xl text-center">
+          <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-4">2</div>
+          <h3 class="font-semibold text-gray-800 mb-2">Cotización personalizada</h3>
+          <p class="text-sm text-gray-600">Te enviamos la mensualidad exacta según el plan de datos que necesitas.</p>
+        </div>
+        <div class="bg-slate-50 p-6 rounded-2xl text-center">
+          <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-4">3</div>
+          <h3 class="font-semibold text-gray-800 mb-2">Firma y primera mensualidad</h3>
+          <p class="text-sm text-gray-600">Firmamos el contrato y coordinamos la instalación en tu oficina o negocio.</p>
+        </div>
+        <div class="bg-slate-50 p-6 rounded-2xl text-center">
+          <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-4">4</div>
+          <h3 class="font-semibold text-gray-800 mb-2">Instalación y listo</h3>
+          <p class="text-sm text-gray-600">Instalamos, activamos el plan y te damos soporte continuo mientras dure el contrato.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <LlamadaAction
+    title="¿Listo para tener Starlink sin invertir en equipo?"
+    subtitle="Cuéntanos cuántos usuarios tienes y para qué usan internet. Te enviamos una cotización de alquiler mensual personalizada, sin compromiso."
+    buttonTextContato="Contáctanos"
+    buttonLinkLlamada="Llámanos Ahora"
+    linkwhatsapp={whatsappLink}
+    textobotonwhatsapp="Cotiza por WhatsApp"
+  />
+
+  <PreguntasFrecuentes preguntas={preguntasAlquiler} />
+</BaseLayout>
