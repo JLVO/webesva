@@ -4,6 +4,7 @@ const {
   title,
   subtitle,
   imageUrl,
+  imageAlt = 'Técnico de ESVA brindando soporte técnico y seguridad electrónica en Piura',
   buttonText,
   buttonLink,
   buttonHref = '/contactanos/',
@@ -48,7 +49,7 @@ const imageClass = `w-full rounded-2xl shadow-2xl ${imageMaxWidth}`; // Añadido
     <div class={imageContainerClass}>
       <img 
         src={imageUrl} 
-        alt="Partner Autodesk en Piura" 
+        alt={imageAlt}
         class={imageClass} 
         width="576"
         height="576"

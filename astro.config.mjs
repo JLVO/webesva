@@ -14,6 +14,10 @@ export default defineConfig({
     react(),
     sitemap({
       filter: (page) => !page.includes("/servicios/formateo-instalacion-programas/"),
+      serialize(item) {
+        item.lastmod = new Date().toISOString();
+        return item;
+      },
     }),
     mdx(),
   ],
