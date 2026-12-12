@@ -23,35 +23,42 @@ import logo from '../assets/LogoEsva.svg';
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
           </a>
         
-          <div class="absolute left-0 mt-2 w-72 bg-white border rounded-xl shadow-xl z-50
-                      invisible opacity-0 group-hover:visible group-hover:opacity-100 
-                      transform group-hover:translate-y-0 translate-y-2 transition-all duration-300 flex flex-col overflow-hidden">
-            
-           <div class="bg-blue-50 px-5 py-2 text-xs font-bold text-blue-700 uppercase tracking-widest">Soporte y Mantenimiento</div>
-            <a href="/servicios/soporte-tecnico/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Soporte Técnico</a>
-            <a href="/servicios/mantenimiento-reparacion-informatica/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Mantenimiento y Reparación</a>
-            <a href="/servicios/mantenimiento-preventivo/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Mantenimiento Preventivo</a>
-            <a href="/servicios/formateo-instalacion/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Formateo e Instalación de PC</a>
-            <a href="/servicios/recuperacion-datos/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Recuperación de Datos</a>
+          <div class="absolute right-0 mt-2 w-[660px] max-w-[92vw] bg-white border rounded-xl shadow-xl z-50
+                      invisible opacity-0 group-hover:visible group-hover:opacity-100
+                      group-hover:translate-y-0 translate-y-2 transition-all duration-300 overflow-hidden">
 
-            <div class="border-t border-gray-100 my-1"></div>
-            <div class="bg-blue-50 px-5 py-2 text-xs font-bold text-blue-700 uppercase tracking-widest">Redes e Infraestructura</div>
-            <a href="/servicios/redes-conectividad/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Redes y Conectividad</a>
-            <a href="/servicios/servidores-infraestructura-ti/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Servidores e Infraestructura TI</a>
-            <a href="/servicios/starlink/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Starlink (Compra e Instalación)</a>
-            <a href="/servicios/starlink/alquiler/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Starlink (Alquiler Mensual)</a>
+            <div class="grid grid-cols-3 divide-x divide-gray-100">
+              <!-- Columna 1 -->
+              <div class="py-2 flex flex-col">
+                <div class="bg-blue-50 px-5 py-2 text-xs font-bold text-blue-700 uppercase tracking-widest">Soporte y Mantenimiento</div>
+                <a href="/servicios/soporte-tecnico/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Soporte Técnico</a>
+                <a href="/servicios/mantenimiento-reparacion-informatica/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Mantenimiento y Reparación</a>
+                <a href="/servicios/mantenimiento-preventivo/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Mantenimiento Preventivo</a>
+                <a href="/servicios/formateo-instalacion/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Formateo e Instalación de PC</a>
+                <a href="/servicios/recuperacion-datos/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Recuperación de Datos</a>
+              </div>
 
-            <div class="border-t border-gray-100 my-1"></div>
-            <div class="bg-blue-50 px-5 py-2 text-xs font-bold text-blue-700 uppercase tracking-widest">Seguridad Electrónica</div>
-            <a href="/servicios/camaras-de-seguridad/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Cámaras de Seguridad</a>
-            <a href="/servicios/lectores-biometricos/" class="block px-5 py-2 hover:bg-gray-100 transition-colors border-b border-gray-100">Lectores Biométricos</a>
+              <!-- Columna 2 -->
+              <div class="py-2 flex flex-col">
+                <div class="bg-blue-50 px-5 py-2 text-xs font-bold text-blue-700 uppercase tracking-widest">Redes e Infraestructura</div>
+                <a href="/servicios/redes-conectividad/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Redes y Conectividad</a>
+                <a href="/servicios/servidores-infraestructura-ti/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Servidores e Infraestructura TI</a>
+                <a href="/servicios/starlink/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Starlink (Compra e Instalación)</a>
+                <a href="/servicios/starlink/alquiler/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Starlink (Alquiler Mensual)</a>
+              </div>
 
-             <div class="bg-blue-50 px-5 py-2 text-xs font-bold text-blue-700 uppercase tracking-widest">Software Original</div>
-            <a href="/servicios/autodesk/" class="block px-5 py-3 hover:bg-blue-600 hover:text-white transition-colors duration-200 flex items-center gap-2">
-              <span class="text-lg">📐</span> Licencias Autodesk
-            </a>
+              <!-- Columna 3 -->
+              <div class="py-2 flex flex-col">
+                <div class="bg-blue-50 px-5 py-2 text-xs font-bold text-blue-700 uppercase tracking-widest">Seguridad Electrónica</div>
+                <a href="/servicios/camaras-de-seguridad/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Cámaras de Seguridad</a>
+                <a href="/servicios/lectores-biometricos/" class="block px-5 py-2 hover:bg-gray-100 transition-colors">Lectores Biométricos</a>
 
-            
+                <div class="bg-blue-50 px-5 py-2 mt-2 text-xs font-bold text-blue-700 uppercase tracking-widest">Software Original</div>
+                <a href="/servicios/autodesk/" class="block px-5 py-3 hover:bg-blue-600 hover:text-white transition-colors duration-200 flex items-center gap-2">
+                  <span class="text-lg">📐</span> Licencias Autodesk
+                </a>
+              </div>
+            </div>
 
           </div>
         </div>
