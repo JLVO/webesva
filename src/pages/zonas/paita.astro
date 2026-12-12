@@ -1,0 +1,200 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import ServiceSchema from "../../components/ServiceSchema.astro";
+import BreadcrumbSchema from "../../components/BreadcrumbSchema.astro";
+import LlamadaAction from "../../components/LlamadaAction.astro";
+import PreguntasFrecuentes from "../../components/PreguntasFrecuentes.astro";
+import {
+  Network,
+  Camera,
+  Server,
+  Satellite,
+  Wifi,
+  MapPin,
+} from "lucide-react";
+import "../../styles/global.css";
+
+const preguntasPaita = [
+  {
+    titulo: "¿ESVA tiene oficina en Paita?",
+    respuesta:
+      "Nuestra oficina principal está en Piura, pero desplazamos técnicos a Paita para proyectos de redes, cámaras de seguridad, servidores y Starlink. Ya ejecutamos un proyecto de infraestructura integral con Agronutrición en Paita.",
+  },
+  {
+    titulo: "¿Qué tan rápido pueden atender un proyecto en Paita?",
+    respuesta:
+      "Para visitas técnicas y proyectos empresariales coordinamos fecha y cronograma según la magnitud del trabajo. Escríbenos por WhatsApp y te confirmamos disponibilidad en menos de 24 horas.",
+  },
+  {
+    titulo: "¿Qué servicios pueden implementar en una empresa de Paita?",
+    respuesta:
+      "Los mismos que en Piura: redes corporativas y cableado estructurado, servidores y firewall, cámaras de seguridad, control de acceso biométrico, telefonía IP e internet satelital Starlink para zonas con conectividad limitada.",
+  },
+];
+---
+
+<BaseLayout
+  pageTitle="Soporte Técnico e Infraestructura TI en Paita | ESVA"
+  metaDescription="ESVA implementa redes, servidores, cámaras de seguridad y Starlink para empresas en Paita. Conoce nuestro proyecto real con Agronutrición y cotiza tu proyecto."
+  canonicalUrl={Astro.url.href}
+  ogType="website"
+  mainPadding={false}
+>
+  <ServiceSchema
+    name="Infraestructura Tecnológica Empresarial en Paita"
+    description="ESVA implementa redes corporativas, servidores, cámaras de seguridad y conectividad Starlink para empresas en Paita, Piura."
+    url="https://esva.pe/zonas/paita/"
+  />
+  <BreadcrumbSchema
+    items={[
+      { name: "Inicio", url: "https://esva.pe/" },
+      { name: "Paita", url: "https://esva.pe/zonas/paita/" },
+    ]}
+  />
+
+  <Hero
+    title="Infraestructura Tecnológica para Empresas en Paita"
+    subtitle="Llevamos a Paita la misma experiencia que ya aplicamos en empresas de Piura: redes, servidores, seguridad electrónica y conectividad satelital, diseñados como un solo sistema."
+    imageUrl="/imagenes/proyectos/agronutricion/fachada-edificio-agronutricion-piura-esva.webp"
+    imageAlt="Fachada del edificio corporativo de Agronutrición en Paita, cliente de ESVA"
+    buttonText="Cotiza tu proyecto en Paita"
+    buttonHref="/contactanos/"
+    linkwhatsapp="https://wa.me/51935173103?text=Hola%20ESVA%2C%20tengo%20una%20empresa%20en%20Paita%20y%20quiero%20cotizar%20un%20proyecto%20de%20infraestructura%20tecnol%C3%B3gica."
+    imageMaxWidth="max-w-xl"
+    sectionPadding="pt-6 pb-12 md:pt-10 md:pb-24"
+  />
+
+  <section class="bg-white py-20 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex items-center gap-3 mb-6 justify-center">
+        <MapPin className="w-6 h-6 text-blue-700" />
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 text-center">
+          Nuestro trabajo en Paita: caso Agronutrición
+        </h2>
+      </div>
+      <p class="text-gray-600 text-center max-w-3xl mx-auto mb-12">
+        Actualmente estamos implementando la infraestructura tecnológica completa de
+        <strong>Agronutrición</strong> en Paita. No es un proyecto terminado todavía —
+        preferimos mostrarte el trabajo real en curso antes que una promesa genérica.
+      </p>
+
+      <div class="bg-gray-50 rounded-2xl border border-gray-200 p-8 mb-10">
+        <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+              <Network className="w-6 h-6 text-blue-700" />
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900">Agronutrición</h3>
+              <p class="text-sm text-gray-500">Infraestructura tecnológica corporativa integral</p>
+            </div>
+          </div>
+          <span class="text-xs font-semibold text-blue-700 bg-blue-100 px-3 py-1 rounded-full whitespace-nowrap">
+            En desarrollo
+          </span>
+        </div>
+
+        <div class="space-y-4 text-gray-700">
+          <div>
+            <p class="font-semibold text-gray-900">El reto</p>
+            <p>
+              Construir desde cero toda la infraestructura tecnológica de la empresa: sin red
+              corporativa, sin servidores propios y sin seguridad electrónica instalada.
+            </p>
+          </div>
+          <div>
+            <p class="font-semibold text-gray-900">La solución</p>
+            <p>
+              Implementación integral en curso: red corporativa e internet, WiFi empresarial,
+              servidores, firewall perimetral, cámaras de seguridad, instalación y configuración
+              de computadoras, y centralita telefónica IP — todo diseñado como un solo sistema
+              para escalar junto con la empresa.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-6">
+          <span class="text-xs font-medium bg-white border border-gray-200 text-gray-700 px-3 py-1 rounded-full">Cisco</span>
+          <span class="text-xs font-medium bg-white border border-gray-200 text-gray-700 px-3 py-1 rounded-full">Mikrotik</span>
+          <span class="text-xs font-medium bg-white border border-gray-200 text-gray-700 px-3 py-1 rounded-full">Servidores</span>
+          <span class="text-xs font-medium bg-white border border-gray-200 text-gray-700 px-3 py-1 rounded-full">Firewall</span>
+          <span class="text-xs font-medium bg-white border border-gray-200 text-gray-700 px-3 py-1 rounded-full">Telefonía IP</span>
+          <span class="text-xs font-medium bg-white border border-gray-200 text-gray-700 px-3 py-1 rounded-full">CCTV</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <img
+          src="/imagenes/proyectos/agronutricion/tecnicos-instalando-fibra-optica-rack-agronutricion-piura-esva.webp"
+          alt="Técnicos de ESVA instalando cableado de fibra óptica en rack de comunicaciones, proyecto Agronutrición en Paita"
+          class="w-full h-32 md:h-40 object-cover rounded-xl shadow"
+          loading="lazy"
+        />
+        <img
+          src="/imagenes/proyectos/agronutricion/rack-servidores-switch-nvr-dahua-agronutricion-piura-esva.webp"
+          alt="Rack de servidores con switch y grabador NVR instalado en Agronutrición, Paita"
+          class="w-full h-32 md:h-40 object-cover rounded-xl shadow"
+          loading="lazy"
+        />
+        <img
+          src="/imagenes/proyectos/agronutricion/camara-seguridad-dahua-bullet-nueva-agronutricion-piura-esva.webp"
+          alt="Cámara de seguridad Dahua instalada como parte del proyecto de videovigilancia en Agronutrición, Paita"
+          class="w-full h-32 md:h-40 object-cover rounded-xl shadow"
+          loading="lazy"
+        />
+        <img
+          src="/imagenes/proyectos/agronutricion/access-point-wifi-empresarial-techo-agronutricion-piura-esva.webp"
+          alt="Access point WiFi empresarial instalado en las oficinas de Agronutrición en Paita"
+          class="w-full h-32 md:h-40 object-cover rounded-xl shadow"
+          loading="lazy"
+        />
+      </div>
+      <p class="text-center mt-6">
+        <a href="/proyectos-empresariales/" class="font-semibold text-blue-700 hover:underline">
+          Ver la galería completa y otros proyectos empresariales &rarr;
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-blue-50 py-20 px-4">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 text-center mb-4">
+        Servicios que ofrecemos en Paita
+      </h2>
+      <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">
+        Los mismos servicios con los que trabajamos en Piura, llevados a tu empresa en Paita.
+      </p>
+      <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-4">
+        <a href="/servicios/redes-conectividad/" class="bg-white rounded-2xl shadow p-6 text-center hover:shadow-lg transition">
+          <Wifi className="w-10 h-10 text-blue-900 mx-auto mb-3" />
+          <p class="font-semibold text-gray-800">Redes y Conectividad</p>
+        </a>
+        <a href="/servicios/servidores-infraestructura-ti/" class="bg-white rounded-2xl shadow p-6 text-center hover:shadow-lg transition">
+          <Server className="w-10 h-10 text-blue-900 mx-auto mb-3" />
+          <p class="font-semibold text-gray-800">Servidores e Infraestructura TI</p>
+        </a>
+        <a href="/servicios/camaras-de-seguridad/" class="bg-white rounded-2xl shadow p-6 text-center hover:shadow-lg transition">
+          <Camera className="w-10 h-10 text-blue-900 mx-auto mb-3" />
+          <p class="font-semibold text-gray-800">Cámaras de Seguridad</p>
+        </a>
+        <a href="/servicios/starlink/" class="bg-white rounded-2xl shadow p-6 text-center hover:shadow-lg transition">
+          <Satellite className="w-10 h-10 text-blue-900 mx-auto mb-3" />
+          <p class="font-semibold text-gray-800">Internet Satelital Starlink</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <LlamadaAction
+    title="¿Tienes una empresa en Paita?"
+    subtitle="Cuéntanos qué necesitas y coordinamos una visita técnica o cotización, igual que lo hicimos con Agronutrición."
+    buttonTextContato="Contáctanos"
+    buttonLinkLlamada="LLámanos Ahora"
+    linkwhatsapp="https://wa.me/51935173103?text=Hola%20ESVA%2C%20tengo%20una%20empresa%20en%20Paita%20y%20quiero%20cotizar%20un%20proyecto%20de%20infraestructura%20tecnol%C3%B3gica."
+    textobotonwhatsapp="WhatsApp"
+  />
+
+  <PreguntasFrecuentes preguntas={preguntasPaita} />
+</BaseLayout>
