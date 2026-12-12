@@ -1,0 +1,250 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import ServiceSchema from "../../components/ServiceSchema.astro";
+import BreadcrumbSchema from "../../components/BreadcrumbSchema.astro";
+import LlamadaAction from "../../components/LlamadaAction.astro";
+import PreguntasFrecuentes from "../../components/PreguntasFrecuentes.astro";
+import { getCollection } from "astro:content";
+import {
+  Server,
+  Wrench,
+  DatabaseBackup,
+  Headset,
+  ShieldCheck,
+  Thermometer,
+  Zap,
+  CheckCircle2,
+} from "lucide-react";
+
+const MAX_RECENT_POSTS = 3;
+const allPosts = await getCollection("blog");
+const serverPosts = allPosts
+  .filter((p) =>
+    p.data.title.toLowerCase().includes("servidor") ||
+    p.data.title.toLowerCase().includes("ups") ||
+    p.data.title.toLowerCase().includes("copias de seguridad") ||
+    p.data.tags?.some((t) => t.toLowerCase().includes("infraestructura ti"))
+  )
+  .sort((a, b) => new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf())
+  .slice(0, MAX_RECENT_POSTS);
+
+const whatsappText = "Hola ESVA, quiero una cotización para mi servidor o infraestructura TI (instalación, mantenimiento, backups o soporte).";
+const whatsappLink = `https://wa.me/51935173103?text=${encodeURIComponent(whatsappText)}`;
+
+const preguntasServidores = [
+  {
+    titulo: "¿Venden servidores o solo dan mantenimiento a los que ya tengo?",
+    respuesta:
+      "Ambas cosas. Te vendemos e instalamos el servidor que tu negocio necesite, y también damos mantenimiento y soporte a servidores que ya tienes instalados, sin importar la marca.",
+  },
+  {
+    titulo: "¿Qué es el mantenimiento físico-químico y por qué lo necesito en Piura?",
+    respuesta:
+      "Es una limpieza especializada que va más allá del aire comprimido: elimina el polvo abrasivo y la corrosión que el clima de Piura (calor, polvo y humedad) causa dentro de un servidor o rack, antes de que generen sobrecalentamiento o fallas de hardware.",
+  },
+  {
+    titulo: "¿Cómo protegen mi información si el servidor falla?",
+    respuesta:
+      "Diseñamos tu esquema de copias de seguridad (regla 3-2-1: varias copias, en distintos medios, una fuera del sitio) y lo probamos periódicamente, para que un respaldo exista de verdad y se pueda restaurar cuando se necesite, no solo \"parezca\" que existe.",
+  },
+  {
+    titulo: "¿El soporte y monitoreo es una visita puntual o algo continuo?",
+    respuesta:
+      "Depende de lo que tu negocio necesite: puede ser una atención puntual ante una falla, o un servicio de monitoreo y soporte continuo de tu servidor, similar a nuestros planes de soporte técnico mensual.",
+  },
+  {
+    titulo: "¿Cómo se cotiza este servicio?",
+    respuesta:
+      "Cada caso se evalúa aparte: no es lo mismo un servidor para 5 usuarios que uno para 50, ni una instalación nueva que un mantenimiento correctivo urgente. Te pedimos algunos datos básicos y te enviamos una cotización personalizada, sin costo.",
+  },
+  {
+    titulo: "¿También protegen el servidor de los cortes de luz?",
+    respuesta:
+      "Sí. Evaluamos si tu servidor necesita un UPS industrial de doble conversión (no uno doméstico) para evitar apagones súbitos, corrupción de bases de datos y daño a las fuentes de alimentación.",
+  },
+];
+---
+
+<BaseLayout
+  pageTitle="Servidores e Infraestructura TI en Piura | Venta, Mantenimiento y Soporte | ESVA"
+  metaDescription="Venta e instalación de servidores, mantenimiento físico-químico, copias de seguridad y soporte continuo para la infraestructura TI de tu empresa en Piura. Cotización personalizada por WhatsApp."
+  canonicalUrl={Astro.url.href}
+  ogType="website"
+  mainPadding={false}
+>
+  <ServiceSchema
+    name="Servidores e Infraestructura TI"
+    description="Venta e instalación de servidores, mantenimiento preventivo físico-químico, copias de seguridad y soporte técnico continuo para la infraestructura TI de empresas en Piura."
+    url="https://esva.pe/servicios/servidores-infraestructura-ti/"
+  />
+  <BreadcrumbSchema
+    items={[
+      { name: "Inicio", url: "https://esva.pe/" },
+      { name: "Servicios", url: "https://esva.pe/servicios/" },
+      { name: "Servidores e Infraestructura TI", url: "https://esva.pe/servicios/servidores-infraestructura-ti/" },
+    ]}
+  />
+
+  <Hero
+    title="Servidores e Infraestructura TI para tu Empresa en Piura"
+    subtitle="Vendemos e instalamos tu servidor, lo mantenemos en condiciones para el clima del norte, protegemos tu información con backups reales, y te damos soporte continuo. Todo con cotización personalizada según tu caso."
+    imageUrl="/imagenes/blog/mantenimiento-servidores-soporte-ti-piura.webp"
+    imageAlt="Técnico de ESVA dando mantenimiento a un servidor en un rack de comunicaciones en Piura"
+    buttonText="Cotiza tu caso"
+    buttonLink="Escríbenos por WhatsApp"
+    linkwhatsapp={whatsappLink}
+    imageMaxWidth="max-w-lg"
+    sectionPadding="pt-6 pb-12 md:pt-10 md:pb-24"
+  />
+
+  <!-- Intro -->
+  <section class="bg-white py-16">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+        El corazón de tu operación, cuidado de verdad
+      </h2>
+      <p class="text-lg text-gray-600 leading-relaxed">
+        Un servidor no es una computadora más: allí vive tu facturación, tus bases de datos, tus sistemas de seguridad y la información de tus clientes.
+        En Piura, el calor, el polvo y las fluctuaciones eléctricas son enemigos constantes del hardware. En ESVA evaluamos tu infraestructura,
+        la instalamos o mantenemos correctamente, y te damos soporte continuo para que una falla de servidor nunca sea una sorpresa.
+      </p>
+    </div>
+  </section>
+
+  <!-- Qué incluye -->
+  <section class="bg-slate-50 py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">¿Qué hacemos por tu infraestructura TI?</h2>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">Desde la compra del equipo hasta el soporte del día a día.</p>
+      </div>
+
+      <div class="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-left hover:shadow-xl transition">
+          <Server className="w-12 h-12 text-blue-900 mb-4" aria-label="Venta e instalación de servidores" />
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Venta e instalación</h3>
+          <p class="text-gray-600">Te ayudamos a elegir el servidor adecuado para tu negocio y lo dejamos instalado y configurado, listo para operar.</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-left hover:shadow-xl transition">
+          <Wrench className="w-12 h-12 text-blue-900 mb-4" aria-label="Mantenimiento físico-químico" />
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Mantenimiento físico-químico</h3>
+          <p class="text-gray-600">Limpieza especializada que combate el calor, el polvo y la corrosión propios del clima de Piura, antes de que dañen tu hardware.</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-left hover:shadow-xl transition">
+          <DatabaseBackup className="w-12 h-12 text-blue-900 mb-4" aria-label="Backups y continuidad" />
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Backups y continuidad</h3>
+          <p class="text-gray-600">Diseñamos e implementamos tu esquema de copias de seguridad, y lo probamos para que funcione cuando lo necesites.</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-left hover:shadow-xl transition">
+          <Headset className="w-12 h-12 text-blue-900 mb-4" aria-label="Soporte y monitoreo continuo" />
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Soporte y monitoreo</h3>
+          <p class="text-gray-600">Supervisión y atención continua de tu servidor, para detectar y resolver problemas antes de que se conviertan en una caída del sistema.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Por qué importa en Piura -->
+  <section class="bg-gradient-to-br from-blue-900 to-blue-700 py-16 text-white">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Lo que el clima del norte le hace a un servidor</h2>
+        <p class="text-blue-100 text-lg max-w-3xl mx-auto">Tratar un servidor corporativo como una PC de escritorio es el error más común, y el más caro.</p>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-6">
+        <div class="bg-white/10 rounded-xl p-6 flex items-start gap-4">
+          <Thermometer className="w-8 h-8 text-yellow-400 flex-shrink-0 mt-1" />
+          <div>
+            <h3 class="font-semibold mb-1">Calor y polvo abrasivo</h3>
+            <p class="text-blue-100 text-sm">El polvo fino de Piura se acumula como una manta térmica sobre los componentes, forzando a los ventiladores y elevando el riesgo de apagones por sobrecalentamiento.</p>
+          </div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-6 flex items-start gap-4">
+          <Zap className="w-8 h-8 text-yellow-400 flex-shrink-0 mt-1" />
+          <div>
+            <h3 class="font-semibold mb-1">Cortes y picos de energía</h3>
+            <p class="text-blue-100 text-sm">Los micro-cortes y variaciones de voltaje corrompen bases de datos y queman fuentes de alimentación sin un respaldo eléctrico adecuado.</p>
+          </div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-6 flex items-start gap-4">
+          <ShieldCheck className="w-8 h-8 text-yellow-400 flex-shrink-0 mt-1" />
+          <div>
+            <h3 class="font-semibold mb-1">Respaldos que no funcionan</h3>
+            <p class="text-blue-100 text-sm">Muchos negocios descubren que su "copia de seguridad" no servía justo cuando más la necesitaban. Probamos tus restauraciones antes de que eso pase.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section class="bg-white py-16">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">¿Cómo funciona el proceso?</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="bg-slate-50 p-6 rounded-2xl text-center">
+          <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-4">1</div>
+          <h3 class="font-semibold text-gray-800 mb-2">Evaluación técnica</h3>
+          <p class="text-sm text-gray-600">Revisamos tu servidor actual o tus necesidades si vas a comprar uno nuevo.</p>
+        </div>
+        <div class="bg-slate-50 p-6 rounded-2xl text-center">
+          <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-4">2</div>
+          <h3 class="font-semibold text-gray-800 mb-2">Cotización personalizada</h3>
+          <p class="text-sm text-gray-600">Te enviamos una propuesta con el alcance exacto: equipo, mantenimiento, backups o soporte.</p>
+        </div>
+        <div class="bg-slate-50 p-6 rounded-2xl text-center">
+          <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-4">3</div>
+          <h3 class="font-semibold text-gray-800 mb-2">Instalación o intervención</h3>
+          <p class="text-sm text-gray-600">Instalamos, limpiamos o configuramos tu infraestructura según lo acordado.</p>
+        </div>
+        <div class="bg-slate-50 p-6 rounded-2xl text-center">
+          <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-4">4</div>
+          <h3 class="font-semibold text-gray-800 mb-2">Soporte continuo</h3>
+          <p class="text-sm text-gray-600">Quedamos disponibles para mantenimiento, monitoreo o soporte según lo que tu negocio necesite.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <LlamadaAction
+    title="¿Tu servidor o infraestructura TI necesita una revisión?"
+    subtitle="Cuéntanos tu caso: instalación nueva, mantenimiento, backups o soporte continuo. Te enviamos una cotización personalizada, sin compromiso."
+    buttonTextContato="Contáctanos"
+    buttonLinkLlamada="Llámanos Ahora"
+    linkwhatsapp={whatsappLink}
+    textobotonwhatsapp="Cotiza por WhatsApp"
+  />
+
+  {serverPosts.length > 0 && (
+    <section class="bg-slate-50 py-16 px-4">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Más sobre infraestructura TI en nuestro blog</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {serverPosts.map((post) => (
+            <article class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+              {post.data.image?.url && (
+                <a href={`/blog/${post.slug}/`} class="block aspect-video overflow-hidden group">
+                  <img src={post.data.image.url} alt={post.data.image.alt || post.data.title} class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" />
+                </a>
+              )}
+              <div class="p-6 flex flex-col flex-grow">
+                <h3 class="text-xl font-semibold mb-3 text-gray-800">
+                  <a href={`/blog/${post.slug}/`} class="hover:text-blue-600 transition duration-300">{post.data.title}</a>
+                </h3>
+                {post.data.description && <p class="text-gray-600 text-sm mb-4 flex-grow">{post.data.description.slice(0, 100)}...</p>}
+                <div class="mt-auto pt-2">
+                  <a href={`/blog/${post.slug}/`} class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-800 transition duration-300">Leer más <span aria-hidden="true" class="ml-1">&rarr;</span></a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <PreguntasFrecuentes preguntas={preguntasServidores} />
+</BaseLayout>
