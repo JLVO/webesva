@@ -465,6 +465,8 @@ const productos = [
 
           if (response.ok && result.success) {
             adSuccess?.classList.remove('hidden');
+            (window as any).dataLayer = (window as any).dataLayer || [];
+            (window as any).dataLayer.push({ event: 'form_submit', form_name: 'autodesk' });
             adForm.reset();
             adRenovacionCampo?.classList.add('hidden');
           } else {

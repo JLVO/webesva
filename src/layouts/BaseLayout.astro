@@ -110,6 +110,16 @@ const schema = {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Google Tag Manager -->
+    <script is:inline>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-W7XKNX23');
+    </script>
+    <!-- End Google Tag Manager -->
+
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription || schema.description} />
     <meta name="keywords" content={keywords} />
@@ -139,11 +149,39 @@ const schema = {
     <slot name="head" />
   </head>
   <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W7XKNX23"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
     {showNavbar && <Navbar />}
     <main class={mainPadding ? 'pt-8 md:pt-12' : ''}>
       <slot />
     </main>
     {showFooter && <Footer />}
     {showFooter && <WhatsAppButton />}
+
+    <!-- Seguimiento de conversiones: WhatsApp y llamadas telefónicas -->
+    <script is:inline>
+      document.addEventListener('click', function (e) {
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        window.dataLayer = window.dataLayer || [];
+        if (href.includes('wa.me') || href.includes('api.whatsapp.com')) {
+          window.dataLayer.push({
+            event: 'whatsapp_click',
+            link_url: href,
+            page_path: window.location.pathname
+          });
+        } else if (href.startsWith('tel:')) {
+          window.dataLayer.push({
+            event: 'phone_click',
+            link_url: href,
+            page_path: window.location.pathname
+          });
+        }
+      });
+    </script>
   </body>
 </html>

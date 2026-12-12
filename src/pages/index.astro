@@ -1411,6 +1411,8 @@ window.calcularPlan = function () {
 
             if (response.ok && result.success) {
               successAlert?.classList.remove('hidden');
+              (window as any).dataLayer = (window as any).dataLayer || [];
+              (window as any).dataLayer.push({ event: 'form_submit', form_name: 'home' });
               form.reset();
             } else {
               console.error(result.message || 'Error al enviar');

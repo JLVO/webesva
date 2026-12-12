@@ -1057,6 +1057,8 @@ const whatsappLink = `https://wa.me/51935173103?text=${encodeURIComponent(whatsa
 
             if (response.ok && result.success) {
               successAlert?.classList.remove('hidden');
+              (window as any).dataLayer = (window as any).dataLayer || [];
+              (window as any).dataLayer.push({ event: 'form_submit', form_name: 'servicios' });
               form.reset();
             } else {
               console.error(result.message || 'Error al enviar');
