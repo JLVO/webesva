@@ -1,0 +1,262 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import ServiceSchema from "../../components/ServiceSchema.astro";
+import BreadcrumbSchema from "../../components/BreadcrumbSchema.astro";
+import LlamadaAction from "../../components/LlamadaAction.astro";
+import PreguntasFrecuentes from "../../components/PreguntasFrecuentes.astro";
+import { getCollection } from "astro:content";
+import {
+  BatteryCharging,
+  Zap,
+  Thermometer,
+  ShieldCheck,
+  Server,
+  CheckCircle2,
+} from "lucide-react";
+
+const MAX_RECENT_POSTS = 3;
+const allPosts = await getCollection("blog");
+const upsPosts = allPosts
+  .filter((p) =>
+    p.data.title.toLowerCase().includes("ups") ||
+    p.data.title.toLowerCase().includes("inversor") ||
+    p.data.title.toLowerCase().includes("energía") ||
+    p.data.title.toLowerCase().includes("energia")
+  )
+  .sort((a, b) => new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf())
+  .slice(0, MAX_RECENT_POSTS);
+
+const whatsappText =
+  "Hola ESVA, quiero cotizar un sistema de UPS industrial / respaldo de energía para mi empresa.";
+const whatsappLink = `https://wa.me/51935173103?text=${encodeURIComponent(whatsappText)}`;
+
+const preguntasUps = [
+  {
+    titulo: "¿Cuál es la diferencia entre una UPS doméstica y una industrial?",
+    respuesta:
+      "Las UPS industriales usan tecnología On-Line de doble conversión: regeneran una onda eléctrica completamente nueva y limpia (onda senoidal pura), con 0 milisegundos de transferencia ante un corte. Una UPS doméstica económica entrega una onda senoidal modificada, que puede causar reinicios o sobrecalentamiento en fuentes PFC de servidores, switches PoE y NVR.",
+  },
+  {
+    titulo: "¿Cómo calculan la capacidad (KVA) que necesita mi negocio?",
+    respuesta:
+      "Hacemos un levantamiento de carga: sumamos el consumo real en watts de cada equipo que debe protegerse (servidores, NVR, switches PoE, routers, biométricos) y añadimos un margen de crecimiento de 30%, para que la UPS trabaje en un régimen de eficiencia óptimo sin saturar el inversor.",
+  },
+  {
+    titulo: "¿La UPS funciona junto con un grupo electrógeno?",
+    respuesta:
+      "Sí. En plantas y fundos con generador, la UPS absorbe los 15 a 45 segundos que el grupo electrógeno tarda en encender y estabilizar su frecuencia, y filtra las variaciones de frecuencia típicas de un motor diésel o a gas antes de entregar la energía al hardware sensible.",
+  },
+  {
+    titulo: "¿Cada cuánto se deben cambiar las baterías de una UPS industrial?",
+    respuesta:
+      "Con el calor de Piura (más de 35°C en ambientes no climatizados), recomendamos pruebas de capacidad desde el mes 18 y planificar el reemplazo preventivo del banco de baterías entre los 24 y 36 meses, para que el sistema responda con su autonomía real ante un apagón.",
+  },
+  {
+    titulo: "¿Qué pasa si no protejo mis cámaras o servidor con un respaldo de energía?",
+    respuesta:
+      "Los micro-cortes y picos de voltaje pueden corromper bases de datos, apagar tu videovigilancia en el peor momento y quemar fuentes de alimentación de servidores, NVR y switches, generando pérdidas mayores al costo de haber instalado el respaldo.",
+  },
+  {
+    titulo: "¿Cómo se cotiza este servicio?",
+    respuesta:
+      "Según el levantamiento de carga de tu negocio: no es lo mismo proteger un rack de servidores que un sistema de videovigilancia completo. Te enviamos una cotización personalizada sin costo, con el equipo (UPS, banco de baterías, inversor) que corresponda a tu caso.",
+  },
+];
+---
+
+<BaseLayout
+  pageTitle="UPS y Respaldo de Energía Industrial en Piura | ESVA"
+  metaDescription="Sistemas UPS On-Line, inversores y bancos de baterías para proteger servidores, cámaras de seguridad y biométricos de los cortes de luz en Piura. Cotización personalizada."
+  canonicalUrl={Astro.url.href}
+  ogType="website"
+  mainPadding={false}
+>
+  <ServiceSchema
+    name="UPS y Respaldo de Energía Industrial"
+    description="Diseño, instalación y mantenimiento de sistemas UPS On-Line, inversores y bancos de baterías para proteger servidores, redes y seguridad electrónica de los cortes de energía en Piura."
+    url="https://esva.pe/servicios/ups-energia/"
+  />
+  <BreadcrumbSchema
+    items={[
+      { name: "Inicio", url: "https://esva.pe/" },
+      { name: "Servicios", url: "https://esva.pe/servicios/" },
+      { name: "UPS y Energía", url: "https://esva.pe/servicios/ups-energia/" },
+    ]}
+  />
+
+  <Hero
+    title="UPS y Respaldo de Energía Industrial en Piura"
+    subtitle="Los cortes de luz y micro-cortes de la red eléctrica del norte dañan servidores, cámaras y equipos de red. Diseñamos e instalamos el respaldo de energía que tu infraestructura necesita, dimensionado para tu carga real."
+    imageUrl="/imagenes/blog/sistemas-ups-inversores-industriales-piura-esva.png"
+    imageAlt="Técnico de ESVA realizando el mantenimiento y medición de voltaje de un sistema UPS de rack industrial en Piura"
+    buttonText="Cotiza tu respaldo de energía"
+    buttonLink="Escríbenos por WhatsApp"
+    linkwhatsapp={whatsappLink}
+    imageMaxWidth="max-w-lg"
+    sectionPadding="pt-6 pb-12 md:pt-10 md:pb-24"
+  />
+
+  <!-- Intro -->
+  <section class="bg-white py-16">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+        El escudo contra los cortes de energía del norte
+      </h2>
+      <p class="text-lg text-gray-600 leading-relaxed">
+        En Piura, las caídas de tensión, los picos de voltaje y los micro-cortes nocturnos son parte del día a día de
+        cualquier empresa. Para un servidor, un rack de comunicaciones o un sistema de videovigilancia, un corte
+        repentino no solo apaga el equipo: corrompe bases de datos, quema fuentes de alimentación y paraliza la
+        operación por horas. Diseñamos tu sistema de energía ininterrumpida para que eso no vuelva a pasar.
+      </p>
+    </div>
+  </section>
+
+  <!-- Qué incluye -->
+  <section class="bg-slate-50 py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">¿Qué incluye el servicio?</h2>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">Desde el diseño hasta el mantenimiento del banco de baterías.</p>
+      </div>
+
+      <div class="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-left hover:shadow-xl transition">
+          <BatteryCharging className="w-12 h-12 text-blue-900 mb-4" aria-label="UPS On-Line de doble conversión" />
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">UPS On-Line industrial</h3>
+          <p class="text-gray-600">Equipos de doble conversión con onda senoidal pura, 0 ms de transferencia ante un apagón, dimensionados a tu carga real.</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-left hover:shadow-xl transition">
+          <Zap className="w-12 h-12 text-blue-900 mb-4" aria-label="Integración con grupos electrógenos" />
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Integración con generadores</h3>
+          <p class="text-gray-600">La UPS absorbe los segundos que tarda tu grupo electrógeno en arrancar y filtra las variaciones de frecuencia antes de llegar a tus equipos.</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-left hover:shadow-xl transition">
+          <Thermometer className="w-12 h-12 text-blue-900 mb-4" aria-label="Mantenimiento de bancos de baterías" />
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Mantenimiento de baterías</h3>
+          <p class="text-gray-600">Termografía, pruebas de descarga y limpieza preventiva semestral, clave frente al calor extremo de Piura.</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg p-6 text-left hover:shadow-xl transition">
+          <ShieldCheck className="w-12 h-12 text-blue-900 mb-4" aria-label="Protección de servidores, cámaras y redes" />
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Protección integral</h3>
+          <p class="text-gray-600">Cubrimos servidores, racks de red, NVR de videovigilancia y biométricos, todo bajo un mismo esquema de respaldo centralizado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Por qué importa en Piura -->
+  <section class="bg-gradient-to-br from-blue-900 to-blue-700 py-16 text-white">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Por qué una UPS doméstica no alcanza</h2>
+        <p class="text-blue-100 text-lg max-w-3xl mx-auto">
+          Un error común es proteger un rack de servidores o cámaras con una UPS interactiva de bajo costo, pensada
+          para una computadora de escritorio, no para equipos de nivel empresarial.
+        </p>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-6">
+        <div class="bg-white/10 rounded-xl p-6 flex items-start gap-4">
+          <Zap className="w-8 h-8 text-yellow-400 flex-shrink-0 mt-1" />
+          <div>
+            <h3 class="font-semibold mb-1">Onda senoidal pura</h3>
+            <p class="text-blue-100 text-sm">Las fuentes PFC de servidores y switches PoE sufren reinicios o sobrecalentamiento con la onda modificada de una UPS económica.</p>
+          </div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-6 flex items-start gap-4">
+          <Server className="w-8 h-8 text-yellow-400 flex-shrink-0 mt-1" />
+          <div>
+            <h3 class="font-semibold mb-1">Cero milisegundos de transferencia</h3>
+            <p class="text-blue-100 text-sm">La tecnología On-Line de doble conversión nunca deja un vacío entre el corte de luz y el respaldo de batería.</p>
+          </div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-6 flex items-start gap-4">
+          <Thermometer className="w-8 h-8 text-yellow-400 flex-shrink-0 mt-1" />
+          <div>
+            <h3 class="font-semibold mb-1">Baterías que de verdad duran</h3>
+            <p class="text-blue-100 text-sm">El calor de Piura reduce la vida útil de una batería VRLA de 3 años a menos de 12 meses sin el mantenimiento adecuado.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section class="bg-white py-16">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">¿Cómo funciona el proceso?</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="bg-slate-50 p-6 rounded-2xl text-center">
+          <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-4">1</div>
+          <h3 class="font-semibold text-gray-800 mb-2">Levantamiento de carga</h3>
+          <p class="text-sm text-gray-600">Medimos el consumo real de los equipos que necesitas proteger y el margen de crecimiento.</p>
+        </div>
+        <div class="bg-slate-50 p-6 rounded-2xl text-center">
+          <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-4">2</div>
+          <h3 class="font-semibold text-gray-800 mb-2">Cotización personalizada</h3>
+          <p class="text-sm text-gray-600">Te enviamos la propuesta con el KVA, el banco de baterías y la autonomía que corresponde a tu caso.</p>
+        </div>
+        <div class="bg-slate-50 p-6 rounded-2xl text-center">
+          <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-4">3</div>
+          <h3 class="font-semibold text-gray-800 mb-2">Instalación en rack</h3>
+          <p class="text-sm text-gray-600">Instalamos y centralizamos la UPS, filtrando la línea eléctrica que alimenta tus equipos críticos.</p>
+        </div>
+        <div class="bg-slate-50 p-6 rounded-2xl text-center">
+          <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-4">4</div>
+          <h3 class="font-semibold text-gray-800 mb-2">Mantenimiento preventivo</h3>
+          <p class="text-sm text-gray-600">Revisiones periódicas de batería y ventilación, para que la autonomía real no te falle justo cuando la necesitas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white pb-4 px-6 md:px-20">
+    <div class="max-w-3xl mx-auto bg-blue-50 border border-blue-100 rounded-xl p-6 text-center">
+      <p class="text-gray-700">
+        ¿Lo que quieres proteger es tu servidor o tu rack de comunicaciones en general, no solo la energía? Mira
+        <a href="/servicios/servidores-infraestructura-ti/" class="font-semibold text-blue-700 hover:underline">Servidores e Infraestructura TI</a>.
+      </p>
+    </div>
+  </section>
+
+  <LlamadaAction
+    title="¿Tu negocio sufre cortes de luz o micro-cortes frecuentes?"
+    subtitle="Cuéntanos qué equipos necesitas proteger — servidores, cámaras, redes — y te enviamos una cotización personalizada de tu sistema de respaldo de energía."
+    buttonTextContato="Contáctanos"
+    buttonLinkLlamada="Llámanos Ahora"
+    linkwhatsapp={whatsappLink}
+    textobotonwhatsapp="Cotiza por WhatsApp"
+  />
+
+  {upsPosts.length > 0 && (
+    <section class="bg-slate-50 py-16 px-4">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Más sobre energía e infraestructura en nuestro blog</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {upsPosts.map((post) => (
+            <article class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+              {post.data.image?.url && (
+                <a href={`/blog/${post.slug}/`} class="block aspect-video overflow-hidden group">
+                  <img src={post.data.image.url} alt={post.data.image.alt || post.data.title} class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" />
+                </a>
+              )}
+              <div class="p-6 flex flex-col flex-grow">
+                <h3 class="text-xl font-semibold mb-3 text-gray-800">
+                  <a href={`/blog/${post.slug}/`} class="hover:text-blue-600 transition duration-300">{post.data.title}</a>
+                </h3>
+                {post.data.description && <p class="text-gray-600 text-sm mb-4 flex-grow">{post.data.description.slice(0, 100)}...</p>}
+                <div class="mt-auto pt-2">
+                  <a href={`/blog/${post.slug}/`} class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-800 transition duration-300">Leer más <span aria-hidden="true" class="ml-1">&rarr;</span></a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <PreguntasFrecuentes preguntas={preguntasUps} />
+</BaseLayout>
