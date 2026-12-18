@@ -1,0 +1,113 @@
+---
+title: "Cómo Evitar que Hackeen tus Cámaras de Seguridad IP"
+pubDate: "2026-12-02"
+description: "Contraseñas por defecto, puertos abiertos y firmware viejo exponen tus cámaras IP. Aprende a blindarlas y cuándo pedir soporte técnico en Piura."
+image:
+  url: "/imagenes/blog/tecnico-esva-soporte-cliente.webp"
+  alt: "Técnico configurando la seguridad de red de un grabador NVR y cámaras IP en un negocio de Piura"
+tags: ["Cámaras de Seguridad", "ciberseguridad", "Soporte Técnico", "Piura"]
+author: "ESVA Servicios Generales"
+---
+
+<!-- NOTA PARA REVISIÓN: esta imagen es un placeholder genérico. Reemplázala por una miniatura personalizada antes de fusionar este PR. -->
+
+Instalas cámaras para proteger tu negocio, pero hay un detalle que muchos pasan por alto: una cámara IP es una computadora pequeña conectada a tu red. Si nadie la configura con criterio de seguridad, puede convertirse en la puerta de entrada que usa un extraño para ver tu local, espiar a tu personal o llegar hasta tu servidor y tus computadoras.
+
+En ESVA vemos este problema con frecuencia en PYMEs de Piura, Sullana y Paita. Los equipos se instalan rápido, funcionan bien y nadie vuelve a revisarlos. En esta guía te explicamos cómo se vulneran las cámaras IP y qué medidas concretas puedes aplicar para evitarlo.
+
+## Por qué una cámara IP es un blanco fácil
+
+Una cámara de seguridad IP y su grabador (NVR o DVR) tienen sistema operativo, usuarios, contraseñas y servicios de red, igual que cualquier equipo de cómputo. La diferencia es que casi nadie los trata como tal. Los atacantes lo saben y buscan en internet dispositivos expuestos con herramientas automáticas, sin importar si el negocio es grande o pequeño.
+
+Los errores que más aumentan el riesgo son:
+
+- **Credenciales por defecto.** Usuarios como "admin" con contraseñas de fábrica o del tipo "123456" que se encuentran en cualquier lista pública.
+- **Puertos abiertos hacia internet.** Para ver las cámaras desde el celular, alguien abre puertos en el router y deja el grabador expuesto directamente.
+- **Firmware desactualizado.** Los fabricantes corrigen fallas de seguridad con actualizaciones. Un equipo que lleva años sin actualizarse conserva vulnerabilidades ya conocidas.
+- **Todo en la misma red.** Cámaras, computadoras de oficina, impresoras y WiFi de visitas conviven sin separación. Si cae una, quedan expuestas todas.
+- **Servicios innecesarios activos.** UPnP, Telnet, SSH o FTP habilitados sin que nadie los use.
+
+Las consecuencias no son solo "que alguien vea mis cámaras". También puede borrarse la grabación justo después de un robo, usarse el equipo para ataques a terceros o servir de puente hacia información sensible del negocio.
+
+## Primera línea de defensa: credenciales y accesos
+
+Es la medida más barata y la que más riesgo elimina. Hazla desde el primer día:
+
+1. **Cambia la contraseña del administrador** del NVR/DVR y de cada cámara. Usa frases largas (mínimo 12 caracteres) con letras, números y símbolos. No repitas la clave del WiFi ni la de tu correo.
+2. **Crea usuarios separados.** El dueño o el administrador tiene permisos totales; el personal de vigilancia solo necesita ver en vivo o reproducir. Nadie debe compartir una sola cuenta.
+3. **Elimina o desactiva usuarios genéricos** que dejó el instalador anterior o que ya no se usan.
+4. **Activa el bloqueo por intentos fallidos**, si tu equipo lo permite, para frenar los ataques de fuerza bruta.
+5. **Guarda las claves en un lugar seguro**, como un gestor de contraseñas, y no en un papel pegado al monitor del grabador.
+
+Un tema frecuente en negocios es la rotación de personal: cuando alguien deja la empresa y tenía la clave del grabador, esa clave debe cambiarse ese mismo día.
+
+## Red y acceso remoto: cómo ver tus cámaras sin exponerlas
+
+Aquí está el mayor foco de riesgo. Ver las cámaras desde el celular es útil, pero la forma en que se configura marca la diferencia.
+
+**Evita abrir puertos directamente en el router.** El método de "redirección de puertos" (port forwarding) deja el grabador visible para cualquiera en internet. Es rápido de configurar, y justamente por eso es el más atacado.
+
+**Alternativas más seguras:**
+
+- **VPN hacia tu red.** Te conectas primero a la red del negocio por un túnel cifrado y desde ahí ves las cámaras. Es la opción más robusta para empresas.
+- **Servicio en la nube del fabricante o P2P**, con contraseña fuerte y verificación activada. Es más cómodo para locales pequeños, pero depende de mantener la cuenta y el equipo actualizados.
+- **Sin acceso remoto**, si tu operación no lo necesita. A veces la mejor configuración es la más simple.
+
+**Separa las cámaras en su propia red.** Si tu router o switch lo permite, usa una VLAN o una red dedicada para el sistema de videovigilancia. Así, aunque alguien comprometa una cámara, no podrá saltar directamente a tus computadoras, tu servidor o tus equipos de facturación. Esta separación es sencilla de implementar cuando la instalación usa switches PoE administrables y cableado ordenado.
+
+**Desactiva UPnP** en el router. Esta función permite que dispositivos abran puertos por su cuenta sin avisarte, y muchas cámaras la usan sin que nadie lo note.
+
+Si además tienes WiFi para visitas o clientes, asegúrate de que esa red no tenga ninguna ruta hacia las cámaras. Revisa también cómo está armada tu red inalámbrica en general; una mala configuración arruina todo lo demás.
+
+## Mantenimiento: firmware, cifrado y revisiones periódicas
+
+La seguridad no es una configuración única, es un hábito. Para tu sistema de cámaras, programa estas revisiones:
+
+**Actualizar el firmware.** Consulta el sitio oficial del fabricante y revisa si hay versiones nuevas para el NVR y las cámaras. Antes de actualizar, respalda la configuración y hazlo en un horario de baja actividad, ya que el equipo se reinicia. Si el fabricante dejó de dar soporte a tu modelo, considera planificar su reemplazo.
+
+**Activar HTTPS y cifrado** cuando el equipo lo permita, para que las credenciales y el video no viajen en texto plano dentro de la red.
+
+**Apagar lo que no usas.** Desactiva servicios como Telnet, SSH, FTP, SNMP o cualquier función que no tengas en uso.
+
+**Revisar los registros (logs).** Muchos grabadores guardan quién ingresó y cuándo. Si ves accesos a horas extrañas o intentos fallidos repetidos, es una señal de alerta.
+
+**Comprobar la hora y las grabaciones.** Una hora desfasada puede invalidar una grabación como evidencia. Verifica también que el disco esté grabando de verdad y que el equipo cuente con energía estable, idealmente con un UPS.
+
+**Proteger físicamente el grabador.** De poco sirve una buena contraseña si el NVR está a la vista, sin llave y al alcance de cualquiera. Guárdalo en un rack o gabinete con acceso restringido.
+
+Una rutina razonable para una PYME es una revisión rápida cada mes y una auditoría completa (usuarios, firmware, puertos, red) cada seis meses o después de cualquier cambio importante, como un cambio de proveedor de internet o de router.
+
+## Señales de que tus cámaras podrían estar comprometidas
+
+Presta atención si notas alguno de estos síntomas:
+
+- La cámara se mueve sola o cambia su configuración sin que nadie lo haya hecho.
+- Aparecen usuarios que no creaste.
+- El internet del local se pone lento sin explicación, con el grabador subiendo mucho tráfico.
+- El equipo se reinicia con frecuencia o pierde grabaciones.
+- Tu cuenta en la nube informa inicios de sesión desde dispositivos desconocidos.
+
+Si ocurre cualquiera de estos casos, desconecta el equipo de internet, cambia las contraseñas desde una red segura y solicita una revisión técnica antes de volver a conectarlo.
+
+## Preguntas Frecuentes
+
+**¿Las cámaras WiFi baratas son más riesgosas que las de marca?**
+No siempre por el precio, sino por el soporte. Los equipos sin actualizaciones de firmware, sin cifrado y con aplicaciones poco confiables son los más riesgosos. Antes de comprar, verifica que el fabricante publique actualizaciones y permita cambiar las credenciales.
+
+**¿Basta con cambiar la contraseña para estar protegido?**
+Ayuda mucho, pero no es suficiente. También necesitas controlar el acceso remoto, mantener el firmware al día, desactivar servicios que no usas y separar la red de cámaras del resto.
+
+**¿Puedo ver mis cámaras desde el celular de forma segura?**
+Sí. Lo más recomendable es usar una VPN o el servicio oficial del fabricante con contraseña fuerte y verificación activada, evitando abrir puertos directamente en el router.
+
+**¿Cada cuánto debo actualizar el firmware?**
+Revisa al menos cada tres a seis meses, o cuando el fabricante anuncie una corrección de seguridad. Siempre respalda la configuración antes de actualizar.
+
+**Mis cámaras fueron instaladas hace años y nunca las revisé. ¿Qué hago?**
+Haz una auditoría: cambia las claves, revisa qué puertos están abiertos, actualiza el firmware y verifica el estado del disco. Si el equipo ya no recibe soporte, evalúa renovarlo.
+
+## ¿Quieres que revisemos la seguridad de tus cámaras?
+
+En ESVA Servicios Generales realizamos auditorías de seguridad para sistemas de CCTV: revisamos credenciales, acceso remoto, firmware, segmentación de red y estado de grabación, y dejamos tu sistema configurado y documentado. Atendemos negocios en Piura, Sullana y Paita.
+
+**Escríbenos por WhatsApp o solicita tu cotización en [esva.pe](https://esva.pe)** y protege tus cámaras antes de que se conviertan en un problema.
