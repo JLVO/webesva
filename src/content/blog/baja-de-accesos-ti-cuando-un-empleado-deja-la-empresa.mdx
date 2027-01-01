@@ -1,0 +1,151 @@
+---
+title: "Baja de Accesos TI cuando un Empleado Deja la Empresa"
+pubDate: "2027-01-01"
+description: "Checklist para retirar accesos a correo, PC, WiFi, biométricos y cámaras cuando un empleado renuncia. Protege tu pyme en Piura con ESVA."
+image:
+  url: "/imagenes/blog/tecnico-esva-soporte-cliente.webp"
+  alt: "Técnico de ESVA revisando los accesos de una computadora y un lector biométrico en una oficina de Piura tras la salida de un empleado"
+tags: ["Soporte Técnico", "Seguridad Informática", "Control de Acceso", "Piura"]
+author: "ESVA Servicios Generales"
+---
+
+<!-- NOTA PARA REVISIÓN: esta imagen es un placeholder genérico. Reemplázala por una miniatura personalizada antes de fusionar este PR. -->
+
+Cuando un trabajador renuncia o es desvinculado, casi todas las pymes hacen lo mismo: firman la liquidación, recogen el fotocheck y se olvidan del tema. El problema es que esa persona sigue teniendo, en silencio, la llave de muchas puertas digitales: el correo corporativo, el WhatsApp Web de la empresa, el WiFi, el acceso remoto a la PC, la huella registrada en el biométrico y hasta la app de las cámaras en su celular.
+
+En Piura, Sullana y Paita vemos este escenario con frecuencia: un exvendedor que aún recibe cotizaciones de clientes, un exadministrador con la contraseña del router, o una huella que abre la puerta del almacén seis meses después de su salida. No siempre hay mala intención. Pero basta un descuido, o un despido que termina mal, para que el riesgo se convierta en pérdida real.
+
+Esta guía es un checklist práctico de **baja de accesos** (lo que en TI se llama *offboarding*) para que tu empresa cierre cada puerta a tiempo.
+
+## Por qué la salida de un empleado es un riesgo técnico
+
+Un trabajador acumula accesos con los años, y casi nunca se documentan. Al irse, ocurren tres cosas:
+
+- **Accesos huérfanos:** cuentas que nadie recuerda y que siguen activas.
+- **Información que se va con la persona:** archivos en su USB, en su Gmail personal o en su laptop propia.
+- **Credenciales compartidas:** si varias personas usaban la misma clave (del router, del sistema de ventas, del DVR), esa clave ya no es confidencial.
+
+Este último punto es el más crítico. Si la clave del sistema de cámaras o del WiFi de administración era conocida por el empleado que se va, **no basta con desactivar su usuario: hay que cambiar la clave**.
+
+## Paso 1: Antes del último día, haz un inventario de accesos
+
+Lo ideal es que esta lista exista desde que el empleado ingresa, pero si no la tienes, constrúyela con el jefe directo y con quien administre tus sistemas. Revisa:
+
+1. **Correo corporativo** y cuentas en la nube (Google Workspace, Microsoft 365, hosting).
+2. **Equipos asignados:** laptop, PC de escritorio, celular, tablet, USB, discos externos.
+3. **Sistemas de gestión:** facturación electrónica, ERP, punto de venta, CRM, banca por internet.
+4. **Redes sociales y cuentas de la empresa:** Facebook, Instagram, WhatsApp Business, Google Mi Negocio.
+5. **Accesos físicos:** llaves, tarjetas, huellas en el biométrico, códigos de alarma o de portón.
+6. **Videovigilancia:** usuarios del DVR/NVR y apps de visualización remota en celulares.
+7. **Red:** WiFi, VPN, escritorio remoto, acceso al router o al servidor.
+
+Un error común es olvidar las cuentas que el empleado creó "por comodidad" usando su correo personal. Pregunta directamente: *¿en qué plataformas de la empresa entras con tu correo personal?*
+
+## Paso 2: El día de la salida, corta accesos en orden
+
+El orden importa. Si la salida es amistosa, puedes hacerlo a fin de jornada. Si es una desvinculación sensible, los accesos digitales deben cortarse **antes o durante** la reunión, no después.
+
+### Cuentas y correo
+
+- **Suspende** la cuenta de correo en lugar de borrarla de inmediato. Así conservas el historial de clientes y proveedores.
+- Configura un **reenvío automático** al jefe o al reemplazo durante 30 a 60 días.
+- Cierra las sesiones abiertas en todos los dispositivos y cambia la contraseña.
+- Si usabas doble verificación en el celular del empleado, retira ese dispositivo de la cuenta.
+
+### Sistemas y cuentas compartidas
+
+- Desactiva el usuario en el sistema de ventas o facturación. No lo elimines: necesitas la trazabilidad de lo que hizo mientras trabajó.
+- **Cambia toda contraseña compartida** que conociera: cuentas de redes sociales, panel del hosting, administrador del router, acceso al NVR.
+- Revisa quién tiene permisos de administrador en las cuentas de la empresa y quita los que no sean necesarios.
+
+### Accesos remotos
+
+- Elimina su acceso a VPN, escritorio remoto, TeamViewer, AnyDesk o cualquier herramienta de control remoto.
+- Si usaba WiFi con clave común, evalúa cambiarla. En empresas con más de una docena de personas, lo recomendable es un WiFi con usuarios individuales o, al menos, una red de invitados separada. Puedes revisar los fundamentos en nuestra guía sobre [cómo configurar la red WiFi en una empresa](/blog).
+
+## Paso 3: Accesos físicos, biométricos y cámaras
+
+Aquí muchas empresas fallan porque el área de TI (o quien hace sus veces) no conversa con quien maneja la seguridad física.
+
+### Lector biométrico
+
+- **Elimina la huella o el rostro** del usuario en el terminal y en el software de asistencia. Si solo lo desactivas en el programa pero no en el equipo, algunos modelos siguen abriendo la puerta.
+- **Conserva el historial de marcaciones** (exporta el reporte) antes de eliminar al usuario: lo necesitarás para planillas y ante cualquier revisión laboral.
+- Si el empleado tenía tarjeta de proximidad o clave numérica, anúlalas también.
+- Si la puerta se abría con un código único compartido, cámbialo.
+
+### Cámaras de seguridad (CCTV)
+
+- Borra o desactiva el usuario en el DVR/NVR. Revisa si tenía acceso por la app del fabricante, por P2P o por la nube.
+- **Cambia la contraseña de administrador** si la conocía. Un exempleado con acceso remoto a tus cámaras sabe a qué horas llegas, cuándo queda vacío el local y dónde están los puntos ciegos.
+- Verifica que no haya dispositivos desconocidos vinculados al equipo.
+
+### Alarmas y llaves
+
+- Cambia los códigos de alarma.
+- Si hubo entrega de llaves, registra la devolución. Si no puedes confirmar que devolvió todas, considera cambiar el cilindro de las puertas críticas (almacén, caja, sala de servidores).
+
+## Paso 4: Recupera y protege los equipos y la información
+
+La laptop o PC del empleado es, muchas veces, el mayor activo de información que se va de la empresa.
+
+1. **Recibe el equipo con acta de entrega**, indicando estado y accesorios.
+2. **No lo reasignes enseguida.** Primero haz una copia de la información de trabajo (documentos, correos locales, bases de datos) para que el negocio no pierda su historial.
+3. **Revisa si hay archivos copiados a USB o a la nube personal.** Hay herramientas de registro y control que ayudan, pero lo mejor es definir políticas antes de que ocurra el problema.
+4. **Formatea y reinstala** antes de asignarlo a otra persona. Reutilizar la misma instalación mezcla datos, contraseñas guardadas en el navegador y sesiones abiertas.
+5. En celulares de la empresa, cierra sesiones y restablece el equipo. En celulares personales con apps corporativas, solicita el cierre de sesión y el borrado de datos de la empresa.
+
+Si ya tienes un esquema de copias de seguridad, es el momento de confirmar que la información de ese usuario quedó respaldada. Te explicamos cómo en nuestro artículo sobre la [regla 3-2-1 para pymes](/blog).
+
+## Paso 5: Documenta y cierra el ciclo
+
+Cada baja debe terminar en un registro simple. Una hoja de cálculo o un formato impreso basta:
+
+| Acceso | Responsable | Fecha de baja | Confirmado |
+|---|---|---|---|
+| Correo corporativo | TI / Administración | | ✔ |
+| Sistema de ventas | Administración | | ✔ |
+| Huella en biométrico | TI / Seguridad | | ✔ |
+| Usuario en NVR | TI / Seguridad | | ✔ |
+| Claves compartidas cambiadas | TI | | ✔ |
+| Equipo devuelto y respaldado | TI | | ✔ |
+
+Guarda este registro junto con el expediente del trabajador. Si en el futuro ocurre un incidente, te permite demostrar qué hiciste y cuándo.
+
+Un detalle importante: los datos personales de clientes y trabajadores que maneja tu empresa están sujetos a la normativa peruana de protección de datos personales. Mantener cuentas activas de exempleados con acceso a esa información es un riesgo adicional. Ante dudas legales específicas, consulta con tu asesor.
+
+## Errores frecuentes que vemos en pymes
+
+- **Eliminar la cuenta en lugar de suspenderla**, y perder correos importantes de clientes.
+- **Olvidar la huella en el biométrico**, sobre todo cuando el equipo no está conectado a un software central.
+- **No cambiar las claves compartidas** "porque es mucho lío".
+- **Dejar que el empleado "haga entrega" de sus propios accesos** sin que nadie verifique.
+- **Reasignar la laptop sin respaldar ni formatear.**
+- **No tener un responsable.** Si todos creen que otro lo hará, nadie lo hace.
+
+## Cómo te ayuda ESVA
+
+En ESVA Servicios Generales trabajamos con pymes de Piura, Sullana y Paita en la parte técnica de este proceso: auditoría de accesos, cambio de credenciales en routers, DVR/NVR y servidores, depuración de usuarios en terminales biométricos, respaldo y formateo de equipos, y armado de un procedimiento de baja que tu administración pueda repetir cada vez.
+
+Si además tienes un contrato de soporte técnico, la baja de accesos se integra como parte del servicio y deja de depender de la memoria de alguien.
+
+## Preguntas Frecuentes
+
+**¿Debo eliminar o solo suspender el correo de un exempleado?**
+Lo recomendable es suspenderlo y reenviar los mensajes a un responsable por 30 a 60 días. Después, según tus necesidades, puedes archivarlo o eliminarlo. Borrarlo de inmediato puede hacerte perder comunicaciones con clientes y proveedores.
+
+**¿Es necesario cambiar la contraseña del WiFi cada vez que se va alguien?**
+Si la red usa una clave única compartida y el empleado la conocía, conviene cambiarla, sobre todo si es personal con acceso a áreas sensibles. Una solución más cómoda a mediano plazo es separar una red de invitados y restringir la red interna.
+
+**¿Qué pasa si el lector biométrico no está conectado a un software?**
+Entonces la huella solo se elimina directamente en el equipo. Por eso es importante que el procedimiento incluya ir físicamente al terminal (o conectarse a él) y confirmar que el usuario ya no existe.
+
+**¿Puedo revisar el contenido de la laptop de un trabajador que se fue?**
+Los equipos de la empresa se usan para fines laborales, pero conviene tener políticas de uso firmadas y respetar la privacidad en lo personal. Lo más seguro es limitarte a respaldar la información de trabajo y consultar a tu asesor legal si hay dudas.
+
+**¿Con qué frecuencia debo auditar los accesos activos?**
+Al menos una vez al año, y de preferencia cada seis meses. Así detectas cuentas de personas que ya no trabajan contigo y permisos que no corresponden.
+
+## Protege tu negocio desde el primer día
+
+Una salida de personal bien gestionada no tiene por qué ser un riesgo. Si quieres que revisemos los accesos de tu empresa, cambiemos credenciales críticas o armemos un procedimiento de baja a tu medida, **escríbenos por WhatsApp o solicita tu cotización en esva.pe**. Te ayudamos en Piura, Sullana y Paita.
